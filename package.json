@@ -1,0 +1,16 @@
+{
+  "name": "marathon-training-miniapp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "马拉松 12 周训练计划微信小程序（原生框架 + TypeScript + Skyline + glass-easel）",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.test.json && node --test .tmp/test/tests",
+    "check": "node scripts/check-repo.mjs && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "miniprogram-api-typings": "^5.3.1",
+    "typescript": "^7.0.2"
+  }
+}

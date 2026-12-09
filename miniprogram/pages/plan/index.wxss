@@ -1,0 +1,311 @@
+/* 计划：12 周周次切换 + 阶段 + 完成状态 */
+
+.phase-rail {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 8rpx 4rpx 20rpx;
+}
+
+.phase-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.phase-name {
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+.phase-name.active {
+  color: var(--sea);
+  font-weight: 600;
+}
+
+.phase-range {
+  font-size: 18rpx;
+  color: var(--ink-3);
+  margin-top: 2rpx;
+}
+
+/* ---------- 周次 chips ---------- */
+
+.chips {
+  height: 120rpx;
+  margin: 0 -40rpx 24rpx;
+}
+
+.chips-inner {
+  display: flex;
+  flex-direction: row;
+  padding: 0 40rpx;
+  align-items: center;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 96rpx;
+  height: 104rpx;
+  margin-right: 12rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 18rpx;
+  background-color: var(--card);
+}
+
+.chip.selected {
+  background-color: var(--sea);
+  border-color: var(--sea);
+}
+
+.chip-label {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  letter-spacing: 1rpx;
+}
+
+.chip.selected .chip-label {
+  color: #fff9ee;
+  font-weight: 600;
+}
+
+.chip-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 10rpx;
+  margin-top: 8rpx;
+}
+
+.chip-dot.base {
+  background-color: var(--mint);
+}
+
+.chip-dot.build {
+  background-color: var(--sea-2);
+}
+
+.chip-dot.peak {
+  background-color: var(--coral);
+}
+
+.chip-dot.taper {
+  background-color: var(--sand);
+}
+
+.chip-dot.race {
+  background-color: var(--ink);
+}
+
+.chip-done {
+  font-size: 17rpx;
+  color: var(--ink-3);
+  margin-top: 4rpx;
+}
+
+.chip.selected .chip-done {
+  color: rgba(255, 249, 238, 0.7);
+}
+
+/* ---------- 当前周 ---------- */
+
+.week-card {
+  padding: 30rpx 32rpx 24rpx;
+}
+
+.week-top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.week-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-right: 24rpx;
+}
+
+.week-focus {
+  font-size: 26rpx;
+  color: var(--ink);
+  line-height: 1.6;
+  margin-top: 12rpx;
+}
+
+.week-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.week-km {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.week-meta {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin: 22rpx 0 12rpx;
+}
+
+.week-range {
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+.week-progress {
+  font-size: 21rpx;
+  color: var(--ink-2);
+}
+
+.week-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 22rpx;
+}
+
+.week-nav-btn {
+  padding: 10rpx 22rpx;
+  border: 1rpx solid var(--line-strong);
+  border-radius: 999rpx;
+}
+
+.week-nav-text {
+  font-size: 22rpx;
+  color: var(--ink-2);
+}
+
+.week-nav-hint {
+  font-size: 19rpx;
+  color: var(--ink-3);
+}
+
+/* ---------- 训练列表 ---------- */
+
+.list-card {
+  padding: 28rpx 28rpx 8rpx;
+}
+
+.plan-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 22rpx 0;
+  border-top: 1rpx solid var(--line);
+}
+
+.row-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 0 16rpx 0 20rpx;
+}
+
+.row-title-line {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.row-title {
+  font-size: 30rpx;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.row-title.done {
+  color: var(--ink-3);
+}
+
+.row-today {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 18rpx;
+  color: var(--sea);
+  background-color: var(--sea-soft);
+  padding: 2rpx 10rpx;
+  border-radius: 999rpx;
+  margin-left: 12rpx;
+}
+
+.row-today.race {
+  color: var(--coral);
+  background-color: var(--coral-soft);
+}
+
+.row-meta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 6rpx;
+}
+
+.row-date {
+  font-size: 21rpx;
+  color: var(--ink-3);
+}
+
+.row-sep {
+  font-size: 19rpx;
+  color: var(--line-strong);
+  margin: 0 8rpx;
+}
+
+.row-km {
+  font-size: 21rpx;
+  color: var(--ink-2);
+}
+
+.row-pace {
+  font-size: 21rpx;
+  color: var(--ink-2);
+}
+
+.row-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  width: 96rpx;
+}
+
+.row-intensity {
+  font-size: 18rpx;
+  color: var(--ink-3);
+  margin-top: 6rpx;
+}
+
+/* ---------- 汇总 ---------- */
+
+.total-card {
+  padding: 28rpx 32rpx;
+}
+
+.total-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.total-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.total-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--sea);
+}

@@ -1,0 +1,358 @@
+/* 今日：首屏回答「今天练什么、为什么、练多少」 */
+
+.countdown {
+  background-color: var(--sea);
+  border-color: var(--sea);
+  padding: 36rpx 32rpx 32rpx;
+}
+
+.countdown .label {
+  color: rgba(246, 241, 231, 0.62);
+}
+
+.countdown-top {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.countdown-left {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.countdown-number {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  margin: 8rpx 0 4rpx;
+}
+
+.countdown-value {
+  font-size: 116rpx;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -3rpx;
+  color: #fff9ee;
+}
+
+.countdown-unit {
+  font-size: 28rpx;
+  color: rgba(246, 241, 231, 0.72);
+  margin-left: 10rpx;
+  margin-bottom: 16rpx;
+}
+
+.countdown-date {
+  font-size: 22rpx;
+  color: rgba(246, 241, 231, 0.6);
+}
+
+.countdown-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-top: 8rpx;
+}
+
+.countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-bottom: 18rpx;
+}
+
+.countdown-cell-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #fff9ee;
+  letter-spacing: 1rpx;
+}
+
+.countdown-progress {
+  display: flex;
+  flex-direction: column;
+  margin-top: 26rpx;
+}
+
+.countdown .bar {
+  background-color: rgba(246, 241, 231, 0.18);
+}
+
+.countdown-progress .hint {
+  margin-top: 12rpx;
+  color: rgba(246, 241, 231, 0.6);
+}
+
+/* ---------- 本周负荷 ---------- */
+
+.load-row {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.load-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.load-value {
+  font-size: 48rpx;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.load-sub {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 4rpx;
+}
+
+.load-percent {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--sea);
+}
+
+.day-strip {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  margin-top: 26rpx;
+}
+
+.day-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 72rpx;
+}
+
+.day-label {
+  font-size: 20rpx;
+  color: var(--ink-3);
+}
+
+.day-mark {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 58rpx;
+  height: 58rpx;
+  border-radius: 999rpx;
+  margin: 8rpx 0;
+  background-color: var(--paper-2);
+}
+
+.day-mark.planned {
+  background-color: var(--sea-soft);
+}
+
+.day-mark.done {
+  background-color: var(--mint);
+}
+
+.day-mark.today {
+  background-color: var(--sea);
+}
+
+.day-mark.rest {
+  background-color: transparent;
+  border: 1rpx dashed var(--line-strong);
+}
+
+.day-num {
+  font-size: 24rpx;
+  color: var(--ink-2);
+}
+
+.day-num.on-color {
+  color: #ffffff;
+}
+
+.day-dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 10rpx;
+  background-color: transparent;
+}
+
+.day-dot.planned {
+  background-color: var(--sea-2);
+}
+
+.day-dot.done {
+  background-color: var(--mint);
+}
+
+.day-dot.today {
+  background-color: var(--coral);
+}
+
+/* ---------- 区块标题 ---------- */
+
+/* ---------- 今日训练卡 ---------- */
+
+.session-card {
+  flex-direction: row;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;
+}
+
+.session-bar {
+  width: 10rpx;
+}
+
+.session-bar.low {
+  background-color: var(--mint);
+}
+
+.session-bar.moderate {
+  background-color: var(--sand);
+}
+
+.session-bar.high {
+  background-color: var(--coral);
+}
+
+.session-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 28rpx 20rpx 28rpx 28rpx;
+}
+
+.session-tags {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.session-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 12rpx;
+}
+
+.session-purpose {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  line-height: 1.6;
+  margin-top: 8rpx;
+}
+
+.session-metrics {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+/* ---------- 休息日 ---------- */
+
+.rest-card {
+  border-style: dashed;
+}
+
+.rest-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.rest-body {
+  font-size: 24rpx;
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin-top: 10rpx;
+}
+
+/* ---------- 接下来 ---------- */
+
+.upcoming-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 20rpx 0;
+  border-top: 1rpx solid var(--line);
+}
+
+.upcoming-date {
+  display: flex;
+  flex-direction: column;
+  width: 120rpx;
+}
+
+.upcoming-weekday {
+  font-size: 24rpx;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.upcoming-day {
+  font-size: 20rpx;
+  color: var(--ink-3);
+}
+
+.upcoming-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.upcoming-title {
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.upcoming-meta {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 2rpx;
+}
+
+/* ---------- 教练提示 ---------- */
+
+.coach-card {
+  background-color: var(--mint-soft);
+  border-color: #c6dccd;
+}
+
+.coach-kicker {
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+  color: var(--mint-ink);
+}
+
+.coach-body {
+  font-size: 28rpx;
+  color: #23412f;
+  line-height: 1.7;
+  margin-top: 12rpx;
+}
+
+.coach-card .rule {
+  background-color: #c6dccd;
+}
+
+.coach-note {
+  font-size: 21rpx;
+  color: #3f624e;
+  line-height: 1.7;
+}
+
+/* ---------- 页脚 ---------- */
+
+
+.pre-start {
+  margin-top: 16rpx;
+}

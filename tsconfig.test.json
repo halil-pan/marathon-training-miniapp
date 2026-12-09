@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "module": "commonjs",
+    "outDir": ".tmp/test",
+    "rootDir": ".",
+    "types": ["node", "miniprogram-api-typings"]
+  },
+  "include": [
+    "miniprogram/core/**/*.ts",
+    "miniprogram/services/**/*.ts",
+    "miniprogram/pages/**/*.ts",
+    "tests/**/*.ts"
+  ]
+}

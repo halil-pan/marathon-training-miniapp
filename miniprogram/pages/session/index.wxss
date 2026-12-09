@@ -1,0 +1,146 @@
+/* 训练详情：配速、目的、热身/主课/收操、安全边界 */
+
+.hero {
+  padding: 32rpx;
+}
+
+.hero-tags {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.hero-title {
+  font-size: 46rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 18rpx;
+  line-height: 1.3;
+}
+
+.hero-date {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin-top: 8rpx;
+}
+
+.hero-metrics {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28rpx;
+  padding: 22rpx 24rpx;
+  background-color: var(--paper);
+  border-radius: 18rpx;
+}
+
+.hero-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.hero-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--sea);
+  letter-spacing: 1rpx;
+}
+
+.hero-divider {
+  width: 1rpx;
+  height: 52rpx;
+  background-color: var(--line);
+  margin: 0 12rpx;
+}
+
+.hero-pace-hint {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  line-height: 1.6;
+  margin-top: 16rpx;
+}
+
+.purpose {
+  font-size: 26rpx;
+  color: var(--ink-2);
+  line-height: 1.75;
+  margin-top: 12rpx;
+}
+
+/* ---------- 训练步骤时间线 ---------- */
+
+.segment {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  margin-top: 24rpx;
+}
+
+.segment-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 28rpx;
+  margin-right: 16rpx;
+}
+
+.segment-dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 14rpx;
+  background-color: var(--line-strong);
+  margin-top: 12rpx;
+}
+
+.segment-dot.first {
+  background-color: var(--sea);
+}
+
+.segment-line {
+  flex: 1;
+  width: 1rpx;
+  background-color: var(--line);
+  margin-top: 6rpx;
+}
+
+.segment-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-bottom: 22rpx;
+}
+
+.segment-label {
+  font-size: 21rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-3);
+}
+
+.segment-detail {
+  font-size: 25rpx;
+  color: var(--ink);
+  line-height: 1.7;
+  margin-top: 4rpx;
+}
+
+/* ---------- 底部操作 ---------- */
+
+.action-bar {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 40rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background-color: var(--card);
+  border-top: 1rpx solid var(--line);
+}
+
+.feedback {
+  font-size: 21rpx;
+  color: var(--mint-ink);
+  margin-bottom: 10rpx;
+  text-align: center;
+}

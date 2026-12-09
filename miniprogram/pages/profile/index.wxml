@@ -1,0 +1,172 @@
+<view class="page">
+  <view class="nav" style="padding-top:{{nav.statusBarHeight}}px">
+    <view class="nav-inner" style="height:{{nav.navHeight}}px">
+      <view class="nav-left">
+        <text class="nav-kicker">我的</text>
+        <text class="nav-title">目标与水平</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="scroll" type="list" scroll-y>
+    <view class="scroll-inner" wx:if="{{loaded && view}}">
+      <!-- 目标设定 -->
+      <view class="card">
+        <view class="card-head">
+          <text class="card-title">目标赛事</text>
+          <text class="card-link" wx:if="{{dirty}}">未保存</text>
+        </view>
+
+        <view class="form-row">
+          <text class="form-label">赛事名称</text>
+          <input
+            class="input"
+            value="{{draft.raceName}}"
+            bindinput="onRaceNameInput"
+            placeholder="目标马拉松"
+            placeholder-class="input-placeholder"
+            maxlength="24"
+            confirm-type="done"
+          />
+        </view>
+
+        <view class="form-row">
+          <text class="form-label">比赛日期</text>
+          <picker mode="date" value="{{draft.raceDate}}" start="{{minDate}}" end="{{maxDate}}" bindchange="onRaceDateChange">
+            <view class="form-value">
+              <text class="form-value-text">{{draft.raceDate}}</text>
+              <text class="form-chevron">›</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-row">
+          <text class="form-label">目标完赛</text>
+          <picker mode="time" value="{{draft.targetTime}}" bindchange="onTargetTimeChange">
+            <view class="form-value">
+              <text class="form-value-text">{{draft.targetTime}}</text>
+              <text class="form-chevron">›</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="form-hint">
+          <text class="hint">{{paceHint}}</text>
+        </view>
+        <view class="form-hint">
+          <text class="hint">比赛日至少留出 7 天；12 周计划会从比赛前约 11 周开始，选得太近会出现已经过去的周次。</text>
+        </view>
+
+        <view class="rule"></view>
+
+        <view class="form-row form-row-block">
+          <view class="slider-head">
+            <text class="form-label">周跑量基准</text>
+            <text class="slider-value">{{draft.weeklyKm}} 公里/周</text>
+          </view>
+          <slider
+            min="10"
+            max="100"
+            step="1"
+            value="{{draft.weeklyKm}}"
+            activeColor="#123A5A"
+            backgroundColor="#EFE7D8"
+            block-color="#123A5A"
+            block-size="20"
+            bindchanging="onWeeklyKmChanging"
+            bindchange="onWeeklyKmChange"
+          />
+          <text class="hint">这是你目前（或希望）每周能稳定跑完的量。计划会在此基础上分阶段调整，并受水平上限约束。</text>
+        </view>
+
+        <view class="rule"></view>
+
+        <view class="form-row form-row-block">
+          <text class="form-label">训练水平</text>
+          <view class="level-row">
+            <view
+              class="level-option {{draft.level === item.key ? 'selected' : ''}}"
+              wx:for="{{levels}}"
+              wx:key="key"
+              bindtap="onLevelTap"
+              data-key="{{item.key}}"
+            >
+              <text class="level-label">{{item.label}}</text>
+              <text class="level-desc">{{item.desc}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view
+          class="btn {{dirty ? 'btn-primary' : 'btn-ghost btn-disabled'}}"
+          hover-class="{{dirty ? 'btn-primary-hover' : 'btn-ghost-hover'}}"
+          bindtap="onSave"
+          aria-role="button"
+        >
+          <text class="{{dirty ? 'btn-text' : 'btn-text-ghost'}}">保存并重新生成 12 周计划</text>
+        </view>
+        <text class="hint form-footnote">只改赛事名称不会重排课次；改日期会整体平移课表并清空无法对应的完成记录。</text>
+      </view>
+
+      <!-- 计划概览 -->
+      <view class="card" bindtap="onGoPlan">
+        <view class="card-head">
+          <text class="card-title">当前计划</text>
+          <text class="card-link">去计划页 ›</text>
+        </view>
+        <view class="summary-grid">
+          <view class="summary-item">
+            <text class="summary-value">{{view.totalKmText}}</text>
+            <text class="label">12 周总跑量</text>
+          </view>
+          <view class="summary-item">
+            <text class="summary-value">{{view.peakWeekText}}</text>
+            <text class="label">峰值周</text>
+          </view>
+          <view class="summary-item">
+            <text class="summary-value">{{view.sessionCountText}}</text>
+            <text class="label">训练次数</text>
+          </view>
+        </view>
+        <view class="rule"></view>
+        <view class="summary-row">
+          <text class="label">计划区间</text>
+          <text class="value">{{view.planEndText}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="label">目标配速</text>
+          <text class="value">{{view.targetPaceText}}</text>
+        </view>
+        <view class="summary-row">
+          <text class="label">最长长距离</text>
+          <text class="value">{{view.peakLongText}}</text>
+        </view>
+        <view class="rule"></view>
+        <text class="hint">{{view.readinessMessage}}</text>
+        <view class="rule"></view>
+        <text class="hint">{{view.assessmentMessage}}</text>
+      </view>
+
+      <!-- 边界与数据 -->
+      <view class="card note-card note-warn">
+        <text class="note-kicker">医疗边界</text>
+        <text class="note-body">本计划不替代医生、康复师或专业教练的个体化建议。有心血管疾病、既往运动损伤、孕期或术后恢复期，请先咨询医生再开始训练。出现胸痛、晕厥前兆、异常心悸或持续疼痛，立即停止并就医。</text>
+      </view>
+
+      <view class="card note-card">
+        <text class="note-kicker">数据与隐私</text>
+        <text class="note-body">目标、计划和完成记录只保存在本机微信本地存储，没有登录、没有云端同步，也没有埋点上报。清除小程序缓存或换设备会丢失记录。</text>
+        <view class="rule"></view>
+        <view class="btn btn-ghost" hover-class="btn-ghost-hover" bindtap="onResetRecords" aria-role="button">
+          <text class="btn-text-ghost">清空训练完成记录</text>
+        </view>
+      </view>
+
+      <view class="footer">
+        <text class="footer-line">原型版本 v0.1 · 12 周计划由产品默认规则生成</text>
+        <text class="footer-line">已完成工程自检、类型检查与 55 个单测（含页面冒烟）；模拟器与真机验证待拿到 AppID 后补（见 docs/verification.md）。</text>
+        <text class="footer-line">理论依据与证据等级见仓库 docs/training-science.md。</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

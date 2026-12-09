@@ -1,0 +1,148 @@
+/* 我的：目标赛事、完成时间、周跑量、训练水平 */
+
+.form-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 88rpx;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.form-row-block {
+  flex-direction: column;
+  align-items: stretch;
+  border-bottom: 0;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: var(--ink-2);
+}
+
+.input {
+  flex: 1;
+  height: 60rpx;
+  text-align: right;
+  font-size: 28rpx;
+  color: var(--ink);
+  padding-left: 24rpx;
+}
+
+.input-placeholder {
+  color: var(--ink-3);
+}
+
+.form-value {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.form-value-text {
+  font-size: 28rpx;
+  color: var(--sea);
+  letter-spacing: 1rpx;
+}
+
+.form-chevron {
+  font-size: 30rpx;
+  color: var(--ink-3);
+  margin-left: 10rpx;
+}
+
+.form-hint {
+  padding: 12rpx 0 4rpx;
+}
+
+.form-row-block .form-label {
+  margin-top: 6rpx;
+}
+
+/* ---------- 周跑量 ---------- */
+
+.slider-head {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.slider-value {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--sea);
+}
+
+/* ---------- 训练水平 ---------- */
+
+.level-row {
+  display: flex;
+  flex-direction: row;
+  margin-top: 16rpx;
+}
+
+.level-option {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 20rpx 16rpx;
+  margin-right: 12rpx;
+  border: 1rpx solid var(--line);
+  border-radius: 18rpx;
+  background-color: var(--paper);
+}
+
+.level-option.selected {
+  border-color: var(--sea);
+  background-color: var(--sea-soft);
+}
+
+.level-label {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.level-option.selected .level-label {
+  color: var(--sea);
+}
+
+.level-desc {
+  font-size: 19rpx;
+  color: var(--ink-3);
+  margin-top: 6rpx;
+  line-height: 1.5;
+}
+
+.form-footnote {
+  margin-top: 16rpx;
+}
+
+/* ---------- 计划概览 ---------- */
+
+.summary-grid {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.summary-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: var(--sea);
+}
+
+.summary-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+}

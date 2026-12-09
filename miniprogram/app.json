@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/today/index",
+    "pages/plan/index",
+    "pages/session/index",
+    "pages/profile/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#F6F1E7",
+    "backgroundColorTop": "#F6F1E7",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8A8577",
+    "selectedColor": "#123A5A",
+    "backgroundColor": "#FFFCF4",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/today/index",
+        "text": "今日"
+      },
+      {
+        "pagePath": "pages/plan/index",
+        "text": "计划"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的"
+      }
+    ]
+  },
+  "renderer": "skyline",
+  "componentFramework": "glass-easel",
+  "glassEaselWebview": true,
+  "lazyCodeLoading": "requiredComponents",
+  "rendererOptions": {
+    "skyline": {
+      "defaultDisplayBlock": true,
+      "tagNameStyleIsolation": "legacy",
+      "enableScrollViewAutoSize": true,
+      "keyframeStyleIsolation": "legacy"
+    }
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}

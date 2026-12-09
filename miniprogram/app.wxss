@@ -1,0 +1,439 @@
+/**
+ * 全局设计语言：暖纸色 + 深海蓝 + 薄荷绿（恢复）+ 珊瑚色（强度）。
+ * 目标是「训练日志」，不是高饱和健身 App：细线、留白、克制的强调色。
+ *
+ * Skyline 约束（见 docs/engineering.md）：
+ * - 不支持 inline-block / 通配选择器 / 背景渐变，文本必须放在 <text> 内
+ * - 页面本身不滚动，滚动容器一律用 <scroll-view>
+ */
+
+page {
+  --paper: #f6f1e7;
+  --paper-2: #efe7d8;
+  --card: #fffcf4;
+  --ink: #0b1624;
+  --ink-2: #45505f;
+  --ink-3: #8a8577;
+  --line: #e3d9c6;
+  --line-strong: #cfc2a9;
+  --sea: #123a5a;
+  --sea-2: #1d5578;
+  --sea-soft: #dde8ee;
+  --mint: #9bc5aa;
+  --mint-ink: #46755c;
+  --mint-soft: #e6f0e9;
+  --coral: #c0503a;
+  --coral-soft: #f7e2da;
+  --sand: #d9c48f;
+
+  background-color: var(--paper);
+  color: var(--ink);
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--paper);
+}
+
+/* ---------- 自定义导航 ---------- */
+
+.nav {
+  padding-left: 40rpx;
+  padding-right: 40rpx;
+  background-color: var(--paper);
+}
+
+.nav-inner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding-right: 190rpx;
+}
+
+.nav-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nav-kicker {
+  font-size: 20rpx;
+  letter-spacing: 4rpx;
+  color: var(--ink-3);
+}
+
+.nav-title {
+  font-size: 40rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+}
+
+.nav-back {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.nav-back-icon {
+  font-size: 44rpx;
+  color: var(--sea);
+  margin-right: 12rpx;
+  line-height: 1;
+}
+
+.nav-sub {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+/* ---------- 滚动容器 ---------- */
+
+.scroll {
+  flex: 1;
+}
+
+.scroll-inner {
+  padding: 12rpx 40rpx 80rpx;
+}
+
+/* ---------- 通用卡片 ---------- */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card);
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+}
+
+.card-head {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.card-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: var(--ink-2);
+}
+
+.card-link {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.label {
+  font-size: 20rpx;
+  letter-spacing: 2rpx;
+  color: var(--ink-3);
+}
+
+.value {
+  font-size: 26rpx;
+  color: var(--ink);
+}
+
+.hint {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  line-height: 1.6;
+}
+
+.rule {
+  height: 1rpx;
+  background-color: var(--line);
+  margin: 24rpx 0;
+}
+
+/* ---------- 标签 ---------- */
+
+.tag {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  font-size: 20rpx;
+  letter-spacing: 1rpx;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+}
+
+.tag.low {
+  background-color: var(--mint-soft);
+  color: var(--mint-ink);
+}
+
+.tag.moderate {
+  background-color: #f2e8d2;
+  color: #7f6224;
+}
+
+.tag.high {
+  background-color: var(--coral-soft);
+  color: var(--coral);
+}
+
+.tag.plain {
+  background-color: var(--paper-2);
+  color: var(--ink-2);
+}
+
+.tag.sea {
+  background-color: var(--sea-soft);
+  color: var(--sea);
+}
+
+/* ---------- 进度条 ---------- */
+
+.bar {
+  height: 8rpx;
+  background-color: var(--paper-2);
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 8rpx;
+  background-color: var(--sea);
+  border-radius: 8rpx;
+}
+
+.bar-fill.mint {
+  background-color: var(--mint);
+}
+
+/* ---------- 复选框 ---------- */
+
+.check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 46rpx;
+  height: 46rpx;
+  border: 2rpx solid var(--line-strong);
+  border-radius: 12rpx;
+  background-color: var(--card);
+}
+
+.check.done {
+  background-color: var(--mint);
+  border-color: var(--mint);
+}
+
+.check-mark {
+  font-size: 26rpx;
+  color: #ffffff;
+  line-height: 1;
+}
+
+/* ---------- 按钮（用 view 实现，避免 Skyline 下 button 默认样式干扰） ---------- */
+
+.btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: 20rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.btn-primary {
+  background-color: var(--sea);
+  color: #ffffff;
+}
+
+.btn-primary-hover {
+  background-color: var(--sea-2);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border: 1rpx solid var(--line-strong);
+  color: var(--ink-2);
+}
+
+.btn-ghost-hover {
+  background-color: var(--paper-2);
+}
+
+.btn-mint {
+  background-color: var(--mint-soft);
+  color: var(--mint-ink);
+  border: 1rpx solid #c6dccd;
+}
+
+.btn-disabled {
+  opacity: 0.5;
+}
+
+/* ---------- 文本工具 ---------- */
+
+.text-sea {
+  color: var(--sea);
+}
+
+.text-muted {
+  color: var(--ink-3);
+}
+
+.text-coral {
+  color: var(--coral);
+}
+
+.mono {
+  letter-spacing: 1rpx;
+}
+
+.section-gap {
+  height: 8rpx;
+}
+
+/* ---------- 跨页面复用的小组件 ---------- */
+
+.card-hover {
+  background-color: #fbf6ea;
+}
+
+.row-hover {
+  background-color: #fbf6ea;
+}
+
+.chevron {
+  font-size: 36rpx;
+  color: var(--ink-3);
+  padding-right: 24rpx;
+  align-self: center;
+}
+
+.dot {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 14rpx;
+}
+
+.dot.low {
+  background-color: var(--mint);
+}
+
+.dot.moderate {
+  background-color: var(--sand);
+}
+
+.dot.high {
+  background-color: var(--coral);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 12rpx 6rpx 14rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 2rpx;
+  color: var(--ink);
+}
+
+.section-sub {
+  font-size: 22rpx;
+  color: var(--ink-3);
+}
+
+.metric-strong {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--sea);
+}
+
+.metric {
+  font-size: 24rpx;
+  color: var(--ink-2);
+}
+
+.metric-sep {
+  font-size: 22rpx;
+  color: var(--ink-3);
+  margin: 0 10rpx;
+}
+
+/* 提示卡：mint = 恢复/正向提示，coral = 安全边界 */
+.note-card {
+  padding: 28rpx 32rpx;
+}
+
+.note-kicker {
+  font-size: 20rpx;
+  letter-spacing: 3rpx;
+  color: var(--ink-3);
+}
+
+.note-body {
+  font-size: 25rpx;
+  color: var(--ink-2);
+  line-height: 1.7;
+  margin-top: 10rpx;
+}
+
+.note-warn {
+  background-color: var(--coral-soft);
+  border-color: #ecc4b6;
+}
+
+.note-warn .note-kicker {
+  color: var(--coral);
+}
+
+.note-warn .note-body {
+  color: #6d2f21;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  padding: 20rpx 8rpx 40rpx;
+}
+
+.footer-line {
+  font-size: 20rpx;
+  color: var(--ink-3);
+  line-height: 1.7;
+}
+
+.footer-link {
+  font-size: 22rpx;
+  color: var(--sea);
+  margin-top: 16rpx;
+}
+
+.btn-text {
+  color: #ffffff;
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}
+
+.btn-text-ghost {
+  color: var(--ink-2);
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 1rpx;
+}

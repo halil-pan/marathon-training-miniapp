@@ -1,0 +1,16 @@
+# macOS
+.DS_Store
+
+# 依赖
+node_modules/
+
+# 测试与类型检查产物
+.tmp/
+
+# 微信开发者工具的个人配置（含本机 appid / 编译设置，不入库）
+project.private.config.json
+
+# 日志与本地环境
+*.log
+.env
+.env.local

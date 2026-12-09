@@ -1,0 +1,148 @@
+<view class="page">
+  <view class="nav" style="padding-top:{{nav.statusBarHeight}}px">
+    <view class="nav-inner" style="height:{{nav.navHeight}}px">
+      <view class="nav-left">
+        <text class="nav-kicker">训练日志</text>
+        <text class="nav-title">{{view.dateLabel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="scroll" type="list" scroll-y>
+    <view class="scroll-inner" wx:if="{{loaded && view}}">
+      <!-- 比赛倒计时 -->
+      <view class="card countdown">
+        <view class="countdown-top">
+          <view class="countdown-left">
+            <text class="label">距离 {{view.raceName}}</text>
+            <view class="countdown-number">
+              <text class="countdown-value">{{view.countdownText}}</text>
+              <text class="countdown-unit" wx:if="{{view.countdownDays > 0}}">天</text>
+            </view>
+            <text class="countdown-date">{{view.raceDateText}}</text>
+          </view>
+          <view class="countdown-right">
+            <view class="countdown-cell">
+              <text class="label">目标完赛</text>
+              <text class="countdown-cell-value">{{view.targetTimeText}}</text>
+            </view>
+            <view class="countdown-cell">
+              <text class="label">目标配速</text>
+              <text class="countdown-cell-value">{{view.targetPaceText}}/km</text>
+            </view>
+          </view>
+        </view>
+        <view class="countdown-progress">
+          <view class="bar">
+            <view class="bar-fill mint" style="width:{{view.planPercent}}%"></view>
+          </view>
+          <text class="hint">12 周计划已完成 {{view.planPercent}}%</text>
+        </view>
+      </view>
+
+      <!-- 本周负荷 -->
+      <view class="card">
+        <view class="card-head">
+          <text class="card-title">本周负荷</text>
+          <text class="card-link">{{view.phaseLabel}} · {{view.weekLabel}}</text>
+        </view>
+        <view class="load-row">
+          <view class="load-left">
+            <text class="load-value">{{view.weekDoneText}}</text>
+            <text class="load-sub">已完成 / 计划 {{view.weekPlannedText}}</text>
+          </view>
+          <text class="load-percent">{{view.weekPercent}}%</text>
+        </view>
+        <view class="day-strip">
+          <view class="day-cell" wx:for="{{view.days}}" wx:key="date">
+            <text class="day-label">{{item.label}}</text>
+            <view class="day-mark {{item.isToday ? 'today' : item.done ? 'done' : item.restDay ? 'rest' : 'planned'}}">
+              <text class="day-num {{item.isToday || item.done ? 'on-color' : ''}}">{{item.dayOfMonth}}</text>
+            </view>
+            <view class="day-dot {{item.isToday ? 'today' : item.done ? 'done' : item.restDay ? 'rest' : 'planned'}}"></view>
+          </view>
+        </view>
+        <text class="hint pre-start" wx:if="{{view.preStart}}">{{view.preStartText}}，本周还不计入 12 周计划。</text>
+      </view>
+
+      <!-- 今天练什么 -->
+      <view class="section-head">
+        <text class="section-title">{{view.todayTitle}}</text>
+        <text class="section-sub" wx:if="{{!view.isRestDay}}">{{view.todaySessions.length}} 节课</text>
+      </view>
+
+      <view
+        class="card session-card"
+        wx:for="{{view.todaySessions}}"
+        wx:key="id"
+        hover-class="card-hover"
+        bindtap="onOpenSession"
+        data-id="{{item.id}}"
+      >
+        <view class="session-bar {{item.intensity}}"></view>
+        <view class="session-body">
+          <view class="session-tags">
+            <view class="tag {{item.intensity}}"><text>{{item.intensityLabel}}</text></view>
+            <view class="tag plain" wx:if="{{item.done}}"><text>已完成</text></view>
+            <view class="tag sea" wx:if="{{item.isRace}}"><text>比赛日</text></view>
+          </view>
+          <text class="session-title">{{item.title}}</text>
+          <text class="session-purpose">{{item.purposeShort}}</text>
+          <view class="session-metrics">
+            <text class="metric-strong">{{item.distanceText}}</text>
+            <text class="metric-sep">·</text>
+            <text class="metric">{{item.durationText}}</text>
+            <text class="metric-sep">·</text>
+            <text class="metric">{{item.paceText}}</text>
+          </view>
+        </view>
+        <text class="chevron">›</text>
+      </view>
+
+      <view class="card rest-card" wx:if="{{view.isRestDay}}">
+        <text class="rest-title">{{view.restTitle}}</text>
+        <text class="rest-body">{{view.restBody}}</text>
+      </view>
+
+      <!-- 下一次训练 -->
+      <view class="card" wx:if="{{view.upcoming.length > 0}}">
+        <view class="card-head">
+          <text class="card-title">接下来</text>
+          <text class="card-link" bindtap="onOpenPlan">全部计划 ›</text>
+        </view>
+        <view
+          class="upcoming-row"
+          wx:for="{{view.upcoming}}"
+          wx:key="id"
+          hover-class="row-hover"
+          bindtap="onOpenSession"
+          data-id="{{item.id}}"
+        >
+          <view class="upcoming-date">
+            <text class="upcoming-weekday">{{item.weekday}}</text>
+            <text class="upcoming-day">{{item.dateText}}</text>
+          </view>
+          <view class="upcoming-main">
+            <text class="upcoming-title">{{item.title}}</text>
+            <text class="upcoming-meta">{{item.distanceText}} · {{item.paceText}} · {{item.intensityLabel}}</text>
+          </view>
+          <view class="dot {{item.intensity}}"></view>
+        </view>
+      </view>
+
+      <!-- 教练提示 -->
+      <view class="card coach-card">
+        <text class="coach-kicker">教练提示</text>
+        <text class="coach-body">{{view.coachTip}}</text>
+        <view class="rule"></view>
+        <text class="coach-note">{{view.safetyNote}}</text>
+      </view>
+
+      <view class="footer">
+        <text class="footer-line">计划由「12 周马拉松」产品默认规则生成，不是专业教练或医生的个体化处方。</text>
+        <text class="footer-line">数据只保存在本机微信存储里，没有云端同步，也不会用于训练以外的用途。</text>
+        <text class="footer-link" bindtap="onOpenProfile">查看目标设置 ›</text>
+      </view>
+    </view>
+  </scroll-view>
+</view>

@@ -1,0 +1,94 @@
+<view class="page">
+  <view class="nav" style="padding-top:{{nav.statusBarHeight}}px">
+    <view class="nav-inner" style="height:{{nav.navHeight}}px">
+      <view class="nav-back" bindtap="onBack">
+        <text class="nav-back-icon">‹</text>
+        <view class="nav-left">
+          <text class="nav-kicker">训练详情</text>
+          <text class="nav-title">{{view.kindLabel}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view class="scroll" type="list" scroll-y>
+    <view class="scroll-inner" wx:if="{{loaded && view}}">
+      <view class="card hero" wx:if="{{view.found}}">
+        <view class="hero-tags">
+          <view class="tag {{view.intensity}}"><text>{{view.intensityLabel}}</text></view>
+          <view class="tag plain"><text>{{view.weekLabel}}</text></view>
+          <view class="tag sea" wx:if="{{view.done}}"><text>已完成</text></view>
+        </view>
+        <text class="hero-title">{{view.title}}</text>
+        <text class="hero-date">{{view.dateText}}</text>
+        <view class="hero-metrics">
+          <view class="hero-metric">
+            <text class="hero-value">{{view.distanceText}}</text>
+            <text class="label">距离</text>
+          </view>
+          <view class="hero-divider"></view>
+          <view class="hero-metric">
+            <text class="hero-value">{{view.durationText}}</text>
+            <text class="label">预计时长</text>
+          </view>
+          <view class="hero-divider"></view>
+          <view class="hero-metric">
+            <text class="hero-value">{{view.paceText}}</text>
+            <text class="label">目标配速</text>
+          </view>
+        </view>
+        <text class="hero-pace-hint">{{view.paceHint}}</text>
+      </view>
+
+      <view class="card" wx:if="{{view.found}}">
+        <text class="card-title">为什么练这个</text>
+        <text class="purpose">{{view.purpose}}</text>
+      </view>
+
+      <view class="card" wx:if="{{view.found}}">
+        <text class="card-title">怎么练</text>
+        <view class="segment" wx:for="{{view.segments}}" wx:key="label">
+          <view class="segment-rail">
+            <view class="segment-dot {{index === 0 ? 'first' : ''}}"></view>
+            <view class="segment-line" wx:if="{{index < view.segments.length - 1}}"></view>
+          </view>
+          <view class="segment-body">
+            <text class="segment-label">{{item.label}}</text>
+            <text class="segment-detail">{{item.detail}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="card note-card" wx:if="{{view.found && view.strengthTip}}">
+        <text class="note-kicker">力量与恢复</text>
+        <text class="note-body">{{view.strengthTip}}</text>
+      </view>
+
+      <view class="card note-card note-warn" wx:if="{{view.found}}">
+        <text class="note-kicker">安全边界</text>
+        <text class="note-body">{{view.safety}}</text>
+      </view>
+
+      <view class="card" wx:if="{{!view.found}}">
+        <text class="card-title">这条训练不存在了</text>
+        <text class="purpose">{{view.purpose}}</text>
+      </view>
+
+      <view class="footer" wx:if="{{view.found}}">
+        <text class="footer-line">完成记录只保存在本机，用于原型验证状态同步；清除小程序缓存会一起丢失。</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="action-bar" wx:if="{{loaded && view && view.found}}">
+    <text class="feedback" wx:if="{{feedback}}">{{feedback}}</text>
+    <view
+      class="btn {{view.done ? 'btn-ghost' : 'btn-primary'}}"
+      hover-class="{{view.done ? 'btn-ghost-hover' : 'btn-primary-hover'}}"
+      bindtap="onToggle"
+      aria-role="button"
+    >
+      <text class="{{view.done ? 'btn-text-ghost' : 'btn-text'}}">{{view.doneText}}</text>
+    </view>
+  </view>
+</view>
