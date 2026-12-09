@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0.02" y1="0" x2="0.98" y2="1">
+      <stop offset="0" stop-color="#16465f"/>
+      <stop offset="0.45" stop-color="#0f2b3f"/>
+      <stop offset="1" stop-color="#0b1624"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.12" cy="0.06" r="0.78">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="0.55" stop-color="#38bdf8" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="paper" x1="0.15" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e2f2fd"/>
+    </linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#030d16" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <g stroke="#38bdf8" stroke-width="17" stroke-linecap="round" opacity="0.42">
+    <path d="M96 288 h80"/>
+    <path d="M66 360 h56"/>
+    <path d="M112 432 h44"/>
+  </g>
+
+  <g transform="rotate(-5 512 512)">
+  <!-- plan sheet -->
+  <g filter="url(#soft)">
+    <rect x="236" y="222" width="552" height="600" rx="54" fill="url(#paper)"
+          stroke="#0b1624" stroke-width="14"/>
+  </g>
+
+  <!-- clip -->
+  <g filter="url(#soft)">
+    <rect x="414" y="164" width="196" height="120" rx="40" fill="#17374d" stroke="#0b1624" stroke-width="14"/>
+    <rect x="452" y="196" width="120" height="26" rx="13" fill="#ffffff" opacity="0.4"/>
+  </g>
+
+  <!-- face -->
+  <g transform="translate(500 446) scale(0.9)">
+    <ellipse cx="-50" cy="-50" rx="36" ry="42" fill="#0b1624"/>
+    <circle cx="-63" cy="-68" r="12.5" fill="#ffffff"/>
+    <circle cx="-34" cy="-30" r="6.5" fill="#ffffff"/>
+    <path d="M46 -44 q34 -28 68 0" stroke="#0b1624" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <path d="M-32 16 q32 30 64 0" stroke="#0b1624" stroke-width="14" stroke-linecap="round" fill="none"/>
+    <ellipse cx="-86" cy="6" rx="26" ry="15" fill="#f0a0a8" opacity="0.55"/>
+    <ellipse cx="132" cy="10" rx="26" ry="15" fill="#f0a0a8" opacity="0.55"/>
+  </g>
+
+  <!-- task rows -->
+  <g>
+    <g>
+      <rect x="300" y="556" width="58" height="58" rx="19" fill="#9bc5aa" stroke="#0b1624" stroke-width="12"/>
+      <path d="M315 585 l12 13 l22 -26" stroke="#0b1624" stroke-width="11" stroke-linecap="round"
+            stroke-linejoin="round" fill="none"/>
+      <rect x="386" y="572" width="252" height="26" rx="13" fill="#0b1624" opacity="0.24"/>
+    </g>
+    <g>
+      <rect x="300" y="646" width="58" height="58" rx="19" fill="#9bc5aa" stroke="#0b1624" stroke-width="12"/>
+      <path d="M315 675 l12 13 l22 -26" stroke="#0b1624" stroke-width="11" stroke-linecap="round"
+            stroke-linejoin="round" fill="none"/>
+      <rect x="386" y="662" width="196" height="26" rx="13" fill="#0b1624" opacity="0.24"/>
+    </g>
+    <g>
+      <rect x="300" y="736" width="58" height="58" rx="19" fill="#ffffff" stroke="#0b1624"
+            stroke-width="12" stroke-dasharray="14 12"/>
+      <rect x="386" y="752" width="222" height="26" rx="13" fill="#0b1624" opacity="0.13"/>
+    </g>
+  </g>
+
+  <!-- progress badge -->
+  <g filter="url(#soft)">
+    <circle cx="792" cy="756" r="112" fill="#142e42" stroke="#0b1624" stroke-width="14"/>
+    <circle cx="792" cy="756" r="78" fill="none" stroke="#294153" stroke-width="24"/>
+    <circle cx="792" cy="756" r="78" fill="none" stroke="#38bdf8" stroke-width="24"
+            stroke-linecap="round" stroke-dasharray="300 490" transform="rotate(-90 792 756)"/>
+  </g>
+  </g>
+</svg>
